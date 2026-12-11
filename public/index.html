@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BEST-IA" />
+  <title>BEST-IA · Acapulco · Guerrero · México · En Tiempo Real 24/7</title>
+  <meta name="description" content="BEST-IA · Acapulco · Guerrero · México · En Tiempo Real 24/7. Periodismo digital verificado de última hora redactado por Best-IA con firma criptográfica Ed25519, TruthShield™ y Gemelo Digital 3D." />
+  <meta name="author" content="Best-IA" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Editorial Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="BEST-IA" />
+  <meta property="og:title" content="BEST-IA · Acapulco · Guerrero · México · En Tiempo Real 24/7" />
+  <meta property="og:description" content="Cobertura editorial verificada al instante desde Acapulco, todo Guerrero y México en Política, Policíaca, Turismo, Deportes, Cultura y Espectáculos. Autor: Best-IA." />
+  <meta property="og:image" content="/assets/fallback-news.svg" />
+
+  <!-- Brand Icon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Typography: Space Grotesk + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Silicon Valley Spatial Design System -->
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Structured Data: NewsMediaOrganization (Non-executable JSON-LD data block) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "BEST-IA",
+    "alternateName": "BEST-IA · Acapulco · Guerrero · México · En Tiempo Real 24/7",
+    "description": "Periodismo Digital 24/7 en Tiempo Real para Acapulco, Guerrero y México con verificación multi-fuente TruthShield y firma criptográfica Ed25519 por Best-IA.",
+    "logo": "/assets/logo-best-ia.svg",
+    "areaServed": {
+      "@type": "Place",
+      "name": "Acapulco de Juárez, Estado de Guerrero y República Mexicana"
+    },
+    "publishingPrinciples": "Verificación multi-fuente TruthShield cero noticias falsas y autenticidad criptográfica Ed25519.",
+    "founder": {
+      "@type": "Organization",
+      "name": "Best-IA"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Best-IA"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Ambient VisionOS Spatial Aurora Backdrop -->
+  <div class="spatial-aurora-bg" aria-hidden="true">
+    <div class="aurora-orb aurora-cyan"></div>
+    <div class="aurora-orb aurora-emerald"></div>
+    <div class="aurora-orb aurora-gold"></div>
+    <div class="spatial-grid-mesh"></div>
+  </div>
+  <!-- Automatic Seasonal Festivity Ambient Particle Layer -->
+  <canvas id="festivity-particles" class="festivity-particles" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- 1. TOP TELEMETRY & ZERO-TRUST STRIP -->
+  <div class="telemetry-strip" role="region" aria-label="Telemetría en tiempo real y seguridad Zero-Trust">
+    <div class="container telemetry-inner">
+      <div class="telemetry-left">
+        <span id="sse-status-pill" class="telemetry-pill status-pill is-live" role="status" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="pill-text" data-pill-text>EN VIVO 24/7 · CONECTANDO</span>
+        </span>
+        <span class="telemetry-divider" aria-hidden="true"></span>
+        <time id="live-clock" class="telemetry-clock" datetime="">ACAPULCO · --:--:-- CST</time>
+        <span class="telemetry-divider hide-sm" aria-hidden="true"></span>
+        <span class="telemetry-metric hide-sm" title="Latencia del canal SSE en tiempo real">
+          <span class="metric-dot" aria-hidden="true"></span>
+          <span>SSE</span>
+          <strong id="sse-latency">-- ms</strong>
+        </span>
+      </div>
+
+      <div class="telemetry-actions">
+        <button type="button" id="security-open-btn" class="telemetry-btn btn-aegis" aria-haspopup="dialog" aria-controls="security-modal">
+          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 2L3.5 4.8V9.6C3.5 13.9 6.3 17.6 10 18.8C13.7 17.6 16.5 13.9 16.5 9.6V4.8L10 2Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7.3 10.2L9.2 12.1L13 8.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="btn-label" data-security-label>Escudo Aegis-IA: Activo</span>
+        </button>
+
+        <button type="button" id="voice-anchor-btn" class="telemetry-btn btn-voice" aria-pressed="false" title="Iniciar transmisión de Radio IA Best-IA 24/7 en tiempo real">
+          <span class="voice-eq" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span class="voice-label" data-voice-label>Radio IA En Vivo</span>
+        </button>
+
+        <button type="button" id="search-open-btn" class="telemetry-btn btn-search-shortcut" aria-label="Buscar noticias (Ctrl+K)">
+          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="8.8" cy="8.8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13 13L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="hide-md">Buscar</span>
+          <kbd class="kbd-hint">Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY SPATIAL GLASS HEADER -->
+  <header class="site-header" role="banner">
+    <!-- Dynamic Seasonal Festivity Ribbon (Hidden by default when inactive) -->
+    <div id="festivity-ribbon" class="festivity-ribbon" role="status" aria-live="polite" hidden></div>
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <a href="#main-content" class="brand-logo-link" aria-label="BEST-IA Inicio · Acapulco · Guerrero · México · En Tiempo Real 24/7">
+          <img src="/assets/logo-best-ia.svg" alt="BEST-IA Logo" class="brand-logo-img" width="210" height="44" />
+        </a>
+        <div class="brand-headline-group">
+          <div class="brand-title-row">
+            <h1 class="brand-title">BEST-IA</h1>
+            <span class="edition-badge">ACAPULCO · GUERRERO · MÉXICO</span>
+          </div>
+          <p class="brand-subtitle">
+            En Tiempo Real 24/7 · Cobertura Regional y Nacional Verificada · <strong>Por Best-IA</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-nav-stack">
+        <!-- Regional Scope Bar -->
+        <nav id="scope-nav" class="scope-nav" aria-label="Cobertura geográfica regional y nacional">
+          <span class="scope-nav-label">EDICIÓN:</span>
+          <button type="button" class="scope-pill is-active active" data-scope="all" aria-pressed="true">Todo 24/7</button>
+          <button type="button" class="scope-pill" data-scope="acapulco" aria-pressed="false">Acapulco</button>
+          <button type="button" class="scope-pill" data-scope="guerrero" aria-pressed="false">Guerrero</button>
+          <button type="button" class="scope-pill" data-scope="mexico" aria-pressed="false">México Nacional</button>
+        </nav>
+
+        <!-- Thematic Category Bar -->
+        <nav id="category-nav" class="category-nav" aria-label="Secciones informativas 24/7">
+          <button type="button" class="category-pill is-active active" data-category="all" aria-pressed="true">
+            <span class="cat-dot cat-all" aria-hidden="true"></span>
+            <span>Portada</span>
+          </button>
+          <button type="button" class="category-pill" data-category="politica" aria-pressed="false">
+            <span class="cat-dot cat-politica" aria-hidden="true"></span>
+            <span>Política</span>
+          </button>
+          <button type="button" class="category-pill" data-category="deportes" aria-pressed="false">
+            <span class="cat-dot cat-deportes" aria-hidden="true"></span>
+            <span>Deportes</span>
+          </button>
+          <button type="button" class="category-pill" data-category="cultura" aria-pressed="false">
+            <span class="cat-dot cat-cultura" aria-hidden="true"></span>
+            <span>Cultura</span>
+          </button>
+          <button type="button" class="category-pill" data-category="turismo" aria-pressed="false">
+            <span class="cat-dot cat-turismo" aria-hidden="true"></span>
+            <span>Turismo</span>
+          </button>
+          <button type="button" class="category-pill" data-category="espectaculos" aria-pressed="false">
+            <span class="cat-dot cat-espectaculos" aria-hidden="true"></span>
+            <span>Espectáculos</span>
+          </button>
+          <button type="button" class="category-pill" data-category="policiaca" aria-pressed="false">
+            <span class="cat-dot cat-policiaca" aria-hidden="true"></span>
+            <span>Policíaca</span>
+          </button>
+          <button type="button" class="category-pill category-pill-video" data-category="videos" aria-pressed="false">
+            <span class="cat-dot cat-videos" aria-hidden="true"></span>
+            <span>Video &amp; TV</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. LIVE KINETIC BREAKING TICKER -->
+  <section class="breaking-ticker-bar" aria-label="Cintillo de última hora en Acapulco, Guerrero y México">
+    <div class="container ticker-shell">
+      <div class="ticker-badge">
+        <span class="pulse-dot-urgent" aria-hidden="true"></span>
+        <span>ÚLTIMA HORA</span>
+      </div>
+      <div class="ticker-viewport">
+        <div id="breaking-ticker-track" class="ticker-track" aria-live="off">
+          <span class="ticker-item ticker-placeholder">
+            Sincronizando cables verificados en tiempo real desde Acapulco, Chilpancingo, Zihuatanejo, Taxco, Guerrero y todo México · Autoría verificada por Best-IA...
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="main-content" class="main-workspace">
+    <!-- 4. CNN-INSPIRED 3-COLUMN FRONT PAGE HERO: WIRE + LEAD PORTADA + 3D SPATIAL RADAR -->
+    <section class="hero-spatial-section container" aria-label="Portada principal en tiempo real y Radar Geoespacial 3D">
+      <div class="hero-frontpage-grid">
+        <!-- Left Column: "En Desarrollo · Últimas Noticias" Typographic Wire -->
+        <aside class="hero-wire-col glass-surface" aria-label="En Desarrollo · Últimas Noticias">
+          <div class="wire-column-header">
+            <div class="wire-eyebrow">
+              <span class="pulse-dot-urgent" aria-hidden="true"></span>
+              <span>EN DESARROLLO · AL MINUTO</span>
+            </div>
+            <h2 class="wire-column-title">Últimas Noticias</h2>
+          </div>
+
+          <div id="hero-wire-list" class="hero-wire-list" aria-live="polite">
+            <div class="wire-skeleton">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+            </div>
+            <div class="wire-skeleton">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+            </div>
+            <div class="wire-skeleton">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+            </div>
+            <div class="wire-skeleton">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Column: Dominant Portada Principal + Secondary Editorial Cards -->
+        <div class="hero-editorial-col">
+          <div id="hero-lead-card" class="hero-lead-slot glass-surface" aria-live="polite">
+            <div class="skeleton-card skeleton-lead">
+              <div class="skeleton-body">
+                <div class="skeleton-pill shimmer"></div>
+                <div class="skeleton-line skeleton-title shimmer"></div>
+                <div class="skeleton-line skeleton-title-short shimmer"></div>
+                <div class="skeleton-line shimmer"></div>
+                <div class="skeleton-meta shimmer"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="hero-secondary-list" class="hero-secondary-grid" aria-label="Historias prioritarias verificadas">
+            <div class="skeleton-card skeleton-compact glass-surface">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+              <div class="skeleton-line shimmer"></div>
+            </div>
+            <div class="skeleton-card skeleton-compact glass-surface">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+              <div class="skeleton-line shimmer"></div>
+            </div>
+            <div class="skeleton-card skeleton-compact glass-surface">
+              <div class="skeleton-line skeleton-pill shimmer"></div>
+              <div class="skeleton-line skeleton-title-short shimmer"></div>
+              <div class="skeleton-line shimmer"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D WebGL Spatial Radar (Acapulco · Guerrero · México) -->
+        <aside class="hero-spatial-col" aria-label="Radar Geoespacial 3D de Acapulco, Guerrero y México">
+          <div class="spatial-radar-card radar-card glass-surface">
+            <!-- Floating HUD Header -->
+            <div class="stage-hud-header">
+              <div class="stage-hud-title-group">
+                <div class="stage-eyebrow">
+                  <span class="radar-ping-dot" aria-hidden="true"></span>
+                  <span>GEMELO DIGITAL WEBGL · ACAPULCO · GUERRERO · MÉXICO</span>
+                </div>
+                <div class="stage-title-row">
+                  <h2 class="stage-title">Radar Geoespacial 3D</h2>
+                  <span id="stage-beacon-count" class="beacon-count-pill">
+                    <span class="pill-text" data-pill-text>Sincronizando balizas...</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stage-hud-controls">
+                <button type="button" id="stage-orbit-btn" class="hud-icon-btn is-active active" aria-pressed="true" title="Alternar órbita satelital automática">
+                  <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <ellipse cx="10" cy="10" rx="7.5" ry="3.6" transform="rotate(-24 10 10)" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
+                  </svg>
+                  <span>Órbita</span>
+                </button>
+                <button type="button" id="stage-fullscreen-btn" class="hud-icon-btn" title="Pantalla completa del radar 3D" aria-label="Pantalla completa del radar 3D">
+                  <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3.5 7.5V3.5H7.5M12.5 3.5H16.5V7.5M16.5 12.5V16.5H12.5M7.5 16.5H3.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="hide-sm">Expandir</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D WebGL Canvas Stage + Floating Hover Tooltip -->
+            <div class="stage-viewport-wrap">
+              <div id="acapulco-3d-stage" class="acapulco-3d-stage" role="application" aria-label="Mapa 3D interactivo de noticias en Acapulco, Guerrero y México"></div>
+
+              <!-- Floating 3D Beacon Hover Card -->
+              <div id="stage-3d-tooltip" class="stage-3d-tooltip" role="tooltip" hidden></div>
+
+              <!-- Category Legend Overlay -->
+              <div class="stage-legend-bar" aria-hidden="true">
+                <span class="legend-chip"><i class="cat-dot cat-politica"></i>Política</span>
+                <span class="legend-chip"><i class="cat-dot cat-deportes"></i>Deportes</span>
+                <span class="legend-chip"><i class="cat-dot cat-cultura"></i>Cultura</span>
+                <span class="legend-chip"><i class="cat-dot cat-turismo"></i>Turismo</span>
+                <span class="legend-chip"><i class="cat-dot cat-espectaculos"></i>Espectáculos</span>
+                <span class="legend-chip"><i class="cat-dot cat-policiaca"></i>Policíaca</span>
+              </div>
+            </div>
+
+            <!-- Quick Zone Selector Bar (Acapulco + Guerrero + México) -->
+            <div class="stage-zones-footer">
+              <span class="zones-label">MAPA:</span>
+              <div id="stage-zone-pills" class="stage-zone-pills" role="toolbar" aria-label="Enfoque rápido por región y zona en Acapulco, Guerrero y México">
+                <button type="button" class="zone-pill is-active active" data-zone="all">Todo</button>
+                <button type="button" class="zone-pill" data-zone="acapulco">Acapulco</button>
+                <button type="button" class="zone-pill" data-zone="chilpancingo">Chilpancingo</button>
+                <button type="button" class="zone-pill" data-zone="zihuatanejo">Zihuatanejo</button>
+                <button type="button" class="zone-pill" data-zone="taxco">Taxco</button>
+                <button type="button" class="zone-pill" data-zone="cdmx-nacional">CDMX · México</button>
+                <button type="button" class="zone-pill" data-zone="zona-dorada">Zona Dorada</button>
+                <button type="button" class="zone-pill" data-zone="diamante">Diamante</button>
+                <button type="button" class="zone-pill" data-zone="quebrada">La Quebrada</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4B. CNN-STYLE THEMATIC HORIZONTAL EDITORIAL STRIPS -->
+    <section id="cnn-sections-container" class="cnn-sections-container container" aria-label="Secciones editoriales por región y temática"></section>
+
+    <!-- 5. MULTIMEDIA & PLAYABLE VIDEO NEWS SECTION -->
+    <section id="video-news-section" class="video-news-section container" aria-label="Cobertura en video y televisión de Acapulco">
+      <div class="section-header-bar">
+        <div>
+          <div class="section-eyebrow">
+            <span class="pulse-dot-crimson" aria-hidden="true"></span>
+            <span>TRANSMISIÓN AUDIOVISUAL VERIFICADA · PRIVACIDAD REFORZADA</span>
+          </div>
+          <h2 class="section-title">BEST-IA Video &amp; Reportajes · Acapulco, Guerrero y México</h2>
+        </div>
+        <p class="section-caption">Reproducción directa verificada sin rastreadores externos · Autoría editorial <strong>Best-IA</strong></p>
+      </div>
+
+      <div id="video-news-grid" class="video-news-grid">
+        <div class="skeleton-card skeleton-video glass-surface">
+          <div class="skeleton-media shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-pill shimmer"></div>
+            <div class="skeleton-line skeleton-title-short shimmer"></div>
+          </div>
+        </div>
+        <div class="skeleton-card skeleton-video glass-surface">
+          <div class="skeleton-media shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-pill shimmer"></div>
+            <div class="skeleton-line skeleton-title-short shimmer"></div>
+          </div>
+        </div>
+        <div class="skeleton-card skeleton-video glass-surface">
+          <div class="skeleton-media shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-pill shimmer"></div>
+            <div class="skeleton-line skeleton-title-short shimmer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MAIN REAL-TIME NEWS FEED & INSTANT FILTER BAR -->
+    <section class="news-feed-section container" aria-label="Flujo continuo de noticias verificadas 24/7">
+      <div id="active-filter-bar" class="active-filter-bar glass-surface">
+        <div class="filter-bar-left">
+          <div class="section-eyebrow">
+            <span class="pulse-dot-cyan" aria-hidden="true"></span>
+            <span>FLUJO CONTINUO EN TIEMPO REAL · AUTOR: BEST-IA</span>
+          </div>
+          <div class="filter-headline-row">
+            <h2 class="section-title filter-section-title">Hemeroteca Viva · Acapulco, Guerrero y México</h2>
+            <button type="button" id="zone-filter-clear" class="zone-clear-chip" hidden>
+              <span class="pill-text" data-pill-text>Zona activa · Mostrar todo el mapa ✕</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar-search">
+          <label for="search-input" class="sr-only">Buscar noticias verificadas de Acapulco, Guerrero y México</label>
+          <svg class="search-input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="8.8" cy="8.8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13 13L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Filtrar noticias de Acapulco, Chilpancingo, Zihuatanejo, Guerrero o México... (Ctrl+K)"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="120"
+          />
+        </div>
+      </div>
+
+      <!-- Responsive Multi-Column 3D Perspective Bento Grid -->
+      <div id="news-bento-grid" class="news-bento-grid" aria-live="polite">
+        <div class="skeleton-card glass-surface">
+          <div class="skeleton-media shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-pill shimmer"></div>
+            <div class="skeleton-line skeleton-title-short shimmer"></div>
+            <div class="skeleton-line shimmer"></div>
+          </div>
+        </div>
+        <div class="skeleton-card glass-surface">
+          <div class="skeleton-media shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-pill shimmer"></div>
+            <div class="skeleton-line skeleton-title-short shimmer"></div>
+            <div class="skeleton-line shimmer"></div>
+          </div>
+        </div>
+        <div class="skeleton-card glass-surface">
+          <div class="skeleton-media shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-pill shimmer"></div>
+            <div class="skeleton-line skeleton-title-short shimmer"></div>
+            <div class="skeleton-line shimmer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <img src="/assets/logo-best-ia.svg" alt="BEST-IA · Live Neural Press" class="footer-logo" width="220" height="46" loading="lazy" />
+        <p class="footer-mission">
+          <strong>BEST-IA · Acapulco · Guerrero · México · En Tiempo Real 24/7</strong>. Todas las notas son redactadas con rigor fáctico por <strong>Best-IA</strong>, verificadas mediante consenso multi-fuente <strong>TruthShield™</strong> y autenticadas con firma digital <strong>Ed25519 + SHA-256</strong>.
+        </p>
+      </div>
+
+      <div class="footer-meta-col">
+        <h3 class="footer-heading">Cobertura Geoespacial 24/7 · Acapulco · Guerrero · México</h3>
+        <p class="footer-zones-list">
+          Acapulco (Zona Dorada, Diamante, La Quebrada, Centro, Puerto Marqués, Pie de la Cuesta) · Chilpancingo · Zihuatanejo · Taxco · Iguala · Costa Grande · Costa Chica · CDMX y República Mexicana.
+        </p>
+        <div class="footer-security-badges">
+          <span class="footer-badge">Autoría Verificada: Best-IA</span>
+          <span class="footer-badge">Firma Ed25519</span>
+          <span class="footer-badge">TruthShield™ Anti-Fake-News</span>
+          <span class="footer-badge">Escudo Aegis-IA</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 <strong>BEST-IA</strong> · Acapulco · Guerrero · México · Autor oficial: <strong>Best-IA</strong>.</span>
+      <span class="footer-coords">ACAPULCO · GUERRERO · MÉXICO · MONITOREO CONTINUO 24/7</span>
+    </div>
+  </footer>
+
+  <!-- 9. INTERACTIVE ARTICLE READER & CRYPTOGRAPHIC VERIFICATION MODAL -->
+  <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Lectura íntegra y verificación criptográfica Best-IA" hidden>
+    <div class="modal-dialog modal-article-dialog glass-surface">
+      <div class="modal-topbar">
+        <div class="modal-brand-tag">
+          <span class="pulse-dot-cyan" aria-hidden="true"></span>
+          <span>DESPACHO VERIFICADO · POR <strong>BEST-IA</strong></span>
+        </div>
+
+        <div class="modal-toolbar-actions">
+          <button type="button" id="article-listen-btn" class="modal-action-btn btn-listen">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 7.5H7.2L11.5 3.8V16.2L7.2 12.5H4V7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M14.2 6.8C15.5 8.3 15.5 11.7 14.2 13.2M16.4 4.8C18.6 7.5 18.6 12.5 16.4 15.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="btn-label">Escuchar Nota (Voz IA)</span>
+          </button>
+
+          <button type="button" id="article-verify-btn" class="modal-action-btn btn-verify-crypto">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 2.2L4 4.8V9.5C4 13.5 6.5 17 10 18.2C13.5 17 16 13.5 16 9.5V4.8L10 2.2Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7.5 10L9.3 11.8L12.8 8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label">Auditar Firma Ed25519</span>
+          </button>
+
+          <button type="button" id="article-modal-close" class="modal-close-btn" aria-label="Cerrar artículo">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-scroll-area">
+        <div id="article-modal-content" class="article-modal-content"></div>
+        <div id="article-verify-result" class="article-verify-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. AEGIS-IA ZERO-TRUST SECURITY & ANTI-AI FIREWALL MODAL -->
+  <div id="security-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Telemetría del Escudo Cibernético Aegis-IA" hidden>
+    <div class="modal-dialog modal-security-dialog glass-surface">
+      <div class="modal-topbar">
+        <div class="modal-brand-tag tag-aegis">
+          <span class="pulse-dot-emerald" aria-hidden="true"></span>
+          <span>ESCUDO ZERO-TRUST AEGIS-IA · DEFENSA ANTI-HACKER Y ANTI-IA</span>
+        </div>
+        <button type="button" id="security-modal-close" class="modal-close-btn" aria-label="Cerrar panel de seguridad">
+          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="security-modal-body" class="security-modal-body modal-scroll-area"></div>
+    </div>
+  </div>
+
+  <!-- 11. REAL-TIME BREAKING NEWS TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="assertive" aria-label="Alertas informativas de última hora"></div>
+
+  <!-- Strict CSP-Compliant ES Module Entrypoint -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

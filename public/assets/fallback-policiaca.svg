@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none" role="img" aria-label="BEST-IA Seguridad y Monitoreo Vial · Acapulco">
+  <defs>
+    <linearGradient id="bgPoli" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#130609"/>
+      <stop offset="50%" stop-color="#240B12"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <radialGradient id="glowPoli" cx="600" cy="340" r="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.36"/>
+      <stop offset="48%" stop-color="#F59E0B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#130609" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="radarSweep" x1="600" y1="340" x2="880" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shieldFace" x1="520" y1="195" x2="680" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F87171"/>
+      <stop offset="55%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+    <pattern id="gridPoli" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#EF4444" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgPoli)"/>
+  <rect width="1200" height="675" fill="url(#gridPoli)"/>
+  <circle cx="600" cy="340" r="450" fill="url(#glowPoli)"/>
+
+  <!-- Geospatial Tactical Sonar Rings -->
+  <g stroke="#EF4444">
+    <ellipse cx="600" cy="430" rx="430" ry="125" stroke-opacity="0.22" stroke-width="1.5"/>
+    <ellipse cx="600" cy="430" rx="320" ry="92" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="8 6"/>
+    <ellipse cx="600" cy="430" rx="205" ry="58" stroke-opacity="0.55" stroke-width="1.8"/>
+    <ellipse cx="600" cy="430" rx="95" ry="28" stroke="#F59E0B" stroke-opacity="0.75" stroke-width="2"/>
+  </g>
+
+  <!-- Radar Sweep Sector -->
+  <path d="M600 430 L905 365 A430 125 0 0 0 765 315 Z" fill="url(#radarSweep)"/>
+
+  <!-- Coastal Highway Spline (Costera Miguel Alemán & Autopista del Sol) -->
+  <path d="M130 470 C310 405, 450 490, 600 430 C745 372, 890 440, 1070 385" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="345" cy="438" r="6" fill="#EF4444"/>
+  <circle cx="345" cy="438" r="14" stroke="#EF4444" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="835" cy="404" r="6" fill="#F59E0B"/>
+  <circle cx="835" cy="404" r="14" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Central Civil Protection & Verification Shield Prism -->
+  <polygon points="600,165 692,208 676,332 600,402 524,332 508,208" fill="url(#shieldFace)" fill-opacity="0.35" stroke="#FCA5A5" stroke-width="2.2"/>
+  <polygon points="600,192 664,222 652,316 600,368 548,316 536,222" fill="#1F090D" fill-opacity="0.86" stroke="#F59E0B" stroke-opacity="0.8" stroke-width="1.6"/>
+  <line x1="600" y1="192" x2="600" y2="430" stroke="#EF4444" stroke-width="2"/>
+  <circle cx="600" cy="276" r="14" fill="#EF4444"/>
+  <circle cx="600" cy="276" r="28" stroke="#FCA5A5" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- Editorial HUD Pill -->
+  <rect x="44" y="40" width="320" height="38" rx="19" fill="#24090E" fill-opacity="0.9" stroke="#EF4444" stroke-opacity="0.65" stroke-width="1.2"/>
+  <circle cx="66" cy="59" r="5" fill="#EF4444"/>
+  <text x="82" y="64" fill="#FEE2E2" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="13" font-weight="700" letter-spacing="2">BEST-IA · POLICÍACA 24/7</text>
+  <text x="1150" y="635" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="12" letter-spacing="2">MONITOREO VIAL · PROTECCIÓN CIVIL · 16.85°N 99.88°W</text>
+</svg>

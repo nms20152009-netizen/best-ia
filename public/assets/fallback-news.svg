@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none" role="img" aria-label="BEST-IA Periodismo Autónomo 24/7 · Acapulco">
+  <defs>
+    <linearGradient id="bgNews" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#09152B"/>
+      <stop offset="100%" stop-color="#04070F"/>
+    </linearGradient>
+    <radialGradient id="glowNews" cx="600" cy="320" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nLeft" x1="500" y1="150" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="nRight" x1="600" y1="150" x2="700" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="nCrown" x1="550" y1="145" x2="650" y2="265" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="gridNews" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#00F0FF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgNews)"/>
+  <rect width="1200" height="675" fill="url(#gridNews)"/>
+  <circle cx="600" cy="320" r="480" fill="url(#glowNews)"/>
+
+  <!-- 3D Digital Twin Topographic Rings of Acapulco Bay -->
+  <ellipse cx="600" cy="465" rx="440" ry="115" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <ellipse cx="600" cy="465" rx="315" ry="82" stroke="#10B981" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <ellipse cx="600" cy="465" rx="195" ry="50" stroke="#00F0FF" stroke-opacity="0.5" stroke-width="1.8"/>
+
+  <!-- Orbital Satellite Broadcast Rings -->
+  <path d="M260 390 C350 180, 850 130, 940 315" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M275 355 C410 495, 810 435, 930 285" stroke="#10B981" stroke-opacity="0.7" stroke-width="2.2"/>
+  <circle cx="930" cy="285" r="8" fill="#F59E0B"/>
+  <circle cx="930" cy="285" r="18" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="275" cy="355" r="6" fill="#00F0FF"/>
+
+  <!-- Flagship BEST-IA 3D Neural Prism -->
+  <polygon points="600,145 488,365 600,418" fill="url(#nLeft)" fill-opacity="0.9"/>
+  <polygon points="600,145 712,365 600,418" fill="url(#nRight)" fill-opacity="0.88"/>
+  <polygon points="600,145 546,252 600,282 654,252" fill="url(#nCrown)"/>
+  <path d="M600 145 L600 465 M546 252 L600 282 L654 252" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.8"/>
+
+  <!-- Acapulco Bay Horizon Waves -->
+  <path d="M100 555 C280 510, 440 585, 600 542 C760 498, 920 572, 1100 532" stroke="#00F0FF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M160 588 C330 548, 490 610, 650 570 C810 532, 950 595, 1060 568" stroke="#10B981" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Editorial HUD Pill -->
+  <rect x="44" y="40" width="350" height="38" rx="19" fill="#071224" fill-opacity="0.9" stroke="#00F0FF" stroke-opacity="0.6" stroke-width="1.2"/>
+  <circle cx="66" cy="59" r="5" fill="#10B981"/>
+  <text x="82" y="64" fill="#E0F2FE" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="13" font-weight="700" letter-spacing="2">BEST-IA · NEURAL PRESS 24/7</text>
+  <text x="1150" y="635" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="12" letter-spacing="2">ED25519 VERIFIED · ACAPULCO Y ALREDEDORES</text>
+</svg>

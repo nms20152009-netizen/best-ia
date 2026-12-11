@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none" role="img" aria-label="BEST-IA Política y Gobierno · Acapulco">
+  <defs>
+    <linearGradient id="bgPol" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="50%" stop-color="#0A1633"/>
+      <stop offset="100%" stop-color="#040812"/>
+    </linearGradient>
+    <radialGradient id="glowPol" cx="620" cy="300" r="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.38"/>
+      <stop offset="48%" stop-color="#00F0FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pillarFace" x1="0" y1="180" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="pillarSide" x1="0" y1="180" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="bayLine" x1="80" y1="530" x2="1120" y2="530" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#3B82F6"/>
+      <stop offset="65%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="isoGridPol" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#3B82F6" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgPol)"/>
+  <rect width="1200" height="675" fill="url(#isoGridPol)"/>
+  <circle cx="620" cy="300" r="460" fill="url(#glowPol)"/>
+
+  <!-- Acapulco Bay Amphitheater Horizon & Isometric Perspective Floor -->
+  <g stroke="#3B82F6" stroke-opacity="0.22" stroke-width="1.2">
+    <ellipse cx="600" cy="485" rx="430" ry="118"/>
+    <ellipse cx="600" cy="485" rx="320" ry="86" stroke-dasharray="6 6"/>
+    <ellipse cx="600" cy="485" rx="210" ry="56"/>
+    <line x1="170" y1="485" x2="1030" y2="485"/>
+    <line x1="600" y1="340" x2="600" y2="620"/>
+  </g>
+
+  <!-- Isometric 3D Civic Hemicycle & Governance Columns (Cabildo / Congreso Guerrero) -->
+  <g>
+    <!-- Base Isometric Plinth -->
+    <polygon points="600,395 850,475 600,555 350,475" fill="#0B1938" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.8"/>
+    <polygon points="600,375 815,445 600,515 385,445" fill="#10244E" stroke="#00F0FF" stroke-opacity="0.65" stroke-width="1.6"/>
+
+    <!-- Left Civic Tower -->
+    <polygon points="435,255 470,238 470,445 435,462" fill="url(#pillarFace)" fill-opacity="0.9"/>
+    <polygon points="470,238 505,255 505,462 470,445" fill="url(#pillarSide)" fill-opacity="0.72"/>
+    <polygon points="470,222 505,238 470,255 435,238" fill="#93C5FD"/>
+
+    <!-- Left-Mid Tower -->
+    <polygon points="515,210 550,193 550,435 515,452" fill="url(#pillarFace)" fill-opacity="0.92"/>
+    <polygon points="550,193 585,210 585,452 550,435" fill="url(#pillarSide)" fill-opacity="0.76"/>
+    <polygon points="550,177 585,193 550,210 515,193" fill="#BFDBFE"/>
+
+    <!-- Center Sovereign Neural Prism -->
+    <polygon points="600,132 552,320 600,352" fill="#00F0FF" fill-opacity="0.88"/>
+    <polygon points="600,132 648,320 600,352" fill="#2563EB" fill-opacity="0.92"/>
+    <polygon points="600,132 576,225 600,242 624,225" fill="#F59E0B"/>
+    <line x1="600" y1="132" x2="600" y2="445" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8"/>
+
+    <!-- Right-Mid Tower -->
+    <polygon points="620,210 655,193 655,435 620,452" fill="url(#pillarFace)" fill-opacity="0.92"/>
+    <polygon points="655,193 690,210 690,452 655,435" fill="url(#pillarSide)" fill-opacity="0.76"/>
+    <polygon points="655,177 690,193 655,210 620,193" fill="#BFDBFE"/>
+
+    <!-- Right Civic Tower -->
+    <polygon points="700,255 735,238 735,445 700,462" fill="url(#pillarFace)" fill-opacity="0.9"/>
+    <polygon points="735,238 770,255 770,462 735,445" fill="url(#pillarSide)" fill-opacity="0.72"/>
+    <polygon points="735,222 770,238 735,255 700,238" fill="#93C5FD"/>
+  </g>
+
+  <!-- Orbital Verification Data Arcs -->
+  <path d="M250 380 C360 140, 840 140, 950 380" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 7"/>
+  <path d="M310 430 C430 210, 770 210, 890 430" stroke="#3B82F6" stroke-opacity="0.75" stroke-width="1.8"/>
+  <circle cx="310" cy="430" r="5" fill="#00F0FF"/>
+  <circle cx="890" cy="430" r="5" fill="#F59E0B"/>
+  <circle cx="600" cy="132" r="6" fill="#FFFFFF"/>
+  <circle cx="600" cy="132" r="14" stroke="#00F0FF" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Acapulco Bay Wave Horizon -->
+  <path d="M90 560 C260 515, 420 590, 600 545 C780 500, 940 575, 1110 535" stroke="url(#bayLine)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M150 590 C320 550, 480 615, 650 572 C820 530, 960 595, 1080 568" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Editorial HUD Telemetry Frame -->
+  <rect x="44" y="40" width="290" height="38" rx="19" fill="#081226" fill-opacity="0.88" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle cx="66" cy="59" r="5" fill="#3B82F6"/>
+  <text x="82" y="64" fill="#DBEAFE" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="13" font-weight="700" letter-spacing="2">BEST-IA · POLÍTICA 24/7</text>
+  <text x="1150" y="635" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="12" letter-spacing="2">ACAPULCO · GUERRERO · VERIFIED PRESS</text>
+</svg>

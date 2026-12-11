@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none" role="img" aria-label="BEST-IA Turismo y Bahía · Acapulco">
+  <defs>
+    <linearGradient id="bgTur" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041019"/>
+      <stop offset="48%" stop-color="#08283B"/>
+      <stop offset="100%" stop-color="#040914"/>
+    </linearGradient>
+    <radialGradient id="sunAcapulco" cx="600" cy="275" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="38%" stop-color="#F59E0B" stop-opacity="0.85"/>
+      <stop offset="72%" stop-color="#06B6D4" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#041019" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cliffLeft" x1="80" y1="220" x2="460" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#061523"/>
+    </linearGradient>
+    <linearGradient id="cliffRight" x1="740" y1="230" x2="1120" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#061523"/>
+    </linearGradient>
+    <pattern id="gridTur" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#06B6D4" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgTur)"/>
+  <rect width="1200" height="675" fill="url(#gridTur)"/>
+
+  <!-- Golden Acapulco Horizon Sun (Pie de la Cuesta / Bahía de Santa Lucía) -->
+  <circle cx="600" cy="285" r="215" fill="url(#sunAcapulco)"/>
+  <circle cx="600" cy="285" r="92" fill="#F59E0B" fill-opacity="0.28" stroke="#FDE68A" stroke-width="2"/>
+  <!-- Retro-Futuristic Horizon Scanlines Across Sun -->
+  <g stroke="#062030" stroke-width="5">
+    <line x1="495" y1="315" x2="705" y2="315"/>
+    <line x1="502" y1="332" x2="698" y2="332"/>
+    <line x1="514" y1="348" x2="686" y2="348"/>
+    <line x1="532" y1="362" x2="668" y2="362"/>
+  </g>
+
+  <!-- La Quebrada Iconic Twin Cliffs Framing the Bay -->
+  <polygon points="0,490 0,250 165,195 290,295 430,455 480,490" fill="url(#cliffLeft)" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="2"/>
+  <polygon points="165,195 235,340 430,455 290,295" fill="#00F0FF" fill-opacity="0.18"/>
+
+  <!-- Punta Diamante & Zona Dorada Geometric Skyline & Headland -->
+  <g fill="#0A2538" stroke="#06B6D4" stroke-opacity="0.6" stroke-width="1.5">
+    <rect x="780" y="325" width="32" height="145"/>
+    <rect x="822" y="290" width="38" height="180"/>
+    <rect x="870" y="340" width="28" height="130"/>
+  </g>
+  <polygon points="1200,490 1200,265 1030,215 895,335 735,470 695,490" fill="url(#cliffRight)" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Wireframe Pacific Bay Reflections -->
+  <line x1="0" y1="490" x2="1200" y2="490" stroke="#00F0FF" stroke-opacity="0.65" stroke-width="2"/>
+  <g stroke-linecap="round">
+    <path d="M80 525 C280 498, 460 548, 600 520 C750 492, 930 545, 1120 518" stroke="#06B6D4" stroke-width="3"/>
+    <path d="M140 562 C320 535, 480 582, 620 556 C780 528, 950 578, 1080 552" stroke="#10B981" stroke-opacity="0.7" stroke-width="2.2"/>
+    <path d="M220 598 C380 578, 520 612, 650 590 C790 568, 910 605, 1020 588" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.8"/>
+    <!-- Shimmering Solar Water Reflections -->
+    <line x1="540" y1="506" x2="660" y2="506" stroke="#FDE68A" stroke-width="3"/>
+    <line x1="558" y1="538" x2="642" y2="538" stroke="#F59E0B" stroke-width="2.5"/>
+    <line x1="575" y1="570" x2="625" y2="570" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="2"/>
+  </g>
+
+  <!-- Editorial HUD Pill -->
+  <rect x="44" y="40" width="290" height="38" rx="19" fill="#061D2C" fill-opacity="0.88" stroke="#06B6D4" stroke-opacity="0.65" stroke-width="1.2"/>
+  <circle cx="66" cy="59" r="5" fill="#06B6D4"/>
+  <text x="82" y="64" fill="#CFFAFE" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="13" font-weight="700" letter-spacing="2">BEST-IA · TURISMO 24/7</text>
+  <text x="1150" y="635" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="12" letter-spacing="2">BAHÍA DE SANTA LUCÍA · LA QUEBRADA · DIAMANTE</text>
+</svg>

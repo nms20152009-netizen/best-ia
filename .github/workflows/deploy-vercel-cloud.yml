@@ -1,0 +1,53 @@
+name: Deploy BEST-IA to Vercel Cloud
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: best-ia-vercel-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Validate, Build & Deploy to Vercel Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & build static vendor assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Syntax validation
+        run: |
+          node --check api/index.js
+          node --check server/index.js
+          node --check server/db/store.js
+          node --check server/security/aegis.js
+          node --check public/js/app.js
+          node --check public/js/scene3d.js
+          node --check public/js/voice.js
+
+      - name: Deploy to Vercel Production (when VERCEL_TOKEN is configured)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN secret is not set — skipping CLI deploy (Vercel native GitHub integration handles pushes to main)."
+            exit 0
+          fi
+          npx --yes vercel deploy --prod --yes --token="$VERCEL_TOKEN"

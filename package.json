@@ -1,0 +1,21 @@
+{
+  "name": "best-ia-news",
+  "version": "1.0.0",
+  "description": "BEST-IA — Plataforma Autónoma de Periodismo en Tiempo Real 24/7 para Acapulco y Alrededores (Zero-Trust Ed25519 + Multi-Agent TruthShield)",
+  "author": "Best-IA",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "node scripts/build-public.js",
+    "agent:update": "node scripts/auto-updater-agent.js --once",
+    "agent:watch": "node scripts/auto-updater-agent.js --daemon"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  }
+}

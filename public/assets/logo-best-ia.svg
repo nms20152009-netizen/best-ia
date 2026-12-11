@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 88" width="420" height="88" fill="none" role="img" aria-label="BEST-IA · Live Neural Press Acapulco 24/7">
+  <defs>
+    <linearGradient id="bgCrest" x1="6" y1="6" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1528"/>
+      <stop offset="55%" stop-color="#060B16"/>
+      <stop offset="100%" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="4" y1="4" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="prismLeft" x1="24" y1="18" x2="44" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="prismRight" x1="44" y1="18" x2="64" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="prismApex" x1="34" y1="16" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="bayWave" x1="14" y1="56" x2="72" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="orbitRing" x1="10" y1="52" x2="76" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="iaGrad" x1="258" y1="18" x2="338" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="60%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="sunHalo" cx="44" cy="30" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neonSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Emblem Squircle Crest -->
+  <rect x="6" y="6" width="76" height="76" rx="20" fill="url(#bgCrest)" stroke="url(#borderGlow)" stroke-width="1.6"/>
+  <rect x="10" y="10" width="68" height="68" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+  <circle cx="44" cy="36" r="26" fill="url(#sunHalo)"/>
+
+  <!-- Acapulco Solar Horizon Arc -->
+  <path d="M24 44 A20 20 0 0 1 64 44" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+
+  <!-- Orbital Broadcast Ring (Back Arc) -->
+  <path d="M14 50 C18 36, 62 22, 74 32" stroke="url(#orbitRing)" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- 3D Neural Prism + La Quebrada Cliff Geometry -->
+  <g filter="url(#neonSoft)">
+    <!-- Left Crystalline Cliff Facet -->
+    <polygon points="44,15 23,50 44,58" fill="url(#prismLeft)" fill-opacity="0.9"/>
+    <!-- Right Crystalline Cliff Facet -->
+    <polygon points="44,15 65,50 44,58" fill="url(#prismRight)" fill-opacity="0.88"/>
+    <!-- Solar Gold Crown Prism Facet -->
+    <polygon points="44,15 34,33 44,38 54,33" fill="url(#prismApex)"/>
+    <!-- Inner Neural Core Lines -->
+    <path d="M44 15 L44 58 M34 33 L44 38 L54 33 M28 45 L44 49 L60 45" stroke="#E0F2FE" stroke-opacity="0.7" stroke-width="1.1"/>
+  </g>
+
+  <!-- Acapulco Bay Horizon Waves (Bahía de Santa Lucía) -->
+  <path d="M15 60 C25 53, 35 65, 46 58 C56 52, 64 59, 73 54" stroke="url(#bayWave)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M19 67 C29 61, 39 71, 50 65 C58 60, 65 65, 70 62" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Orbital Broadcast Ring (Front Sweep) & Live Nodes -->
+  <path d="M14 50 C24 60, 66 46, 74 32" stroke="url(#orbitRing)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="72" cy="33" r="3" fill="#F59E0B"/>
+  <circle cx="72" cy="33" r="5.5" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="16" cy="49" r="2.5" fill="#00F0FF"/>
+  <circle cx="44" cy="38" r="2.6" fill="#FFFFFF"/>
+
+  <!-- Custom Precision Vector Wordmark: BEST-IA -->
+  <g fill="#F8FAFC">
+    <!-- B -->
+    <path d="M100 20 H119 C125.5 20 129.5 23.3 129.5 28.5 C129.5 32.2 127.3 34.8 123.8 35.9 C128.1 37 130.8 40.1 130.8 44.5 C130.8 50.3 126.3 54 119.2 54 H100 V20 Z M107.2 26 V33.6 H117.6 C120.7 33.6 122.5 32 122.5 29.8 C122.5 27.5 120.7 26 117.6 26 H107.2 Z M107.2 39.2 V48 H118.4 C121.8 48 123.7 46.3 123.7 43.6 C123.7 40.9 121.7 39.2 118.4 39.2 H107.2 Z"/>
+    <!-- E -->
+    <path d="M138 20 H164 V26.2 H145.2 V33.7 H161.4 V39.7 H145.2 V47.8 H164.5 V54 H138 V20 Z"/>
+    <!-- S -->
+    <path d="M170.5 44.2 L177.3 42.8 C178.2 46.5 181.3 48.5 186.1 48.5 C190.6 48.5 193.3 46.7 193.3 44.1 C193.3 41.8 191.5 40.6 186.9 39.7 L181.4 38.6 C174.6 37.3 171.4 34 171.4 28.9 C171.4 23.2 176.5 19.4 185.1 19.4 C193.3 19.4 198.4 23 199.6 28.8 L192.8 30.3 C191.9 27.1 189.3 25.3 185.1 25.3 C180.9 25.3 178.5 26.9 178.5 29.2 C178.5 31.3 180.2 32.5 184.5 33.3 L190.1 34.4 C197.4 35.8 200.6 38.9 200.6 44 C200.6 50.3 195.2 54.6 185.9 54.6 C176.8 54.6 171.6 50.5 170.5 44.2 Z"/>
+    <!-- T -->
+    <path d="M205 20 H234 V26.3 H223.1 V54 H215.9 V26.3 H205 V20 Z"/>
+  </g>
+
+  <!-- Glowing Neural Hyphen Node -->
+  <rect x="239" y="34" width="14" height="5.6" rx="2.8" fill="#00F0FF"/>
+  <circle cx="246" cy="36.8" r="5" fill="#00F0FF" fill-opacity="0.22"/>
+
+  <!-- IA in Luminous Cyan-Emerald-Gold Gradient -->
+  <g fill="url(#iaGrad)">
+    <!-- I -->
+    <rect x="260" y="20" width="7.6" height="34" rx="1.5"/>
+    <!-- A (Futuristic Open-Crossbar Neural Apex) -->
+    <path d="M287.5 20 H296.3 L311.5 54 H303.6 L299.9 45.2 H283.9 L280.2 54 H272.5 L287.5 20 Z M286.3 39.2 H297.5 L291.9 25.8 L286.3 39.2 Z"/>
+    <!-- Apex Signal Dot inside A -->
+    <circle cx="321" cy="24" r="3.6" fill="#10B981"/>
+    <circle cx="321" cy="24" r="6.8" stroke="#10B981" stroke-opacity="0.4" stroke-width="1.2"/>
+  </g>
+
+  <!-- Divider Hairline -->
+  <line x1="100" y1="62" x2="406" y2="62" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="100" y1="62" x2="176" y2="62" stroke="url(#bayWave)" stroke-width="1.5"/>
+
+  <!-- Subtitle Lockup: LIVE NEURAL PRESS · ACAPULCO 24/7 -->
+  <circle cx="104" cy="73" r="3.2" fill="#10B981"/>
+  <circle cx="104" cy="73" r="5.8" stroke="#10B981" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="114" y="76.5" fill="#94A3B8" font-family="'JetBrains Mono', 'Segoe UI', system-ui, monospace" font-size="10.5" font-weight="700" letter-spacing="2.4">LIVE NEURAL PRESS</text>
+  <text x="275" y="76.5" fill="#00F0FF" font-family="'JetBrains Mono', 'Segoe UI', system-ui, monospace" font-size="10.5" font-weight="700" letter-spacing="1.8">· ACAPULCO 24/7</text>
+</svg>
