@@ -638,7 +638,7 @@ export function composeBestIaArticle(cluster, { aegis, enrichedMeta, referenceNo
   if (cleanLead && cleanLead.length >= 45 && cleanLead.toLowerCase() !== cleanTitle.toLowerCase()) {
     summaryText = ensureSentenceEnding(cleanLead);
   } else {
-    summaryText = `Reporte informativo confirmado por ${primarySourceName} en ${zone.name} (${scopeLabel}): «${cleanTitle}». Monitoreo autónomo en tiempo real de ${reporterAgent} para la redacción 24/7 de BEST-IA.`;
+    summaryText = `Reporte informativo confirmado por ${primarySourceName} en ${zone.name} (${scopeLabel}): «${cleanTitle}». Seguimiento en tiempo real de la redacción de ${AUTHOR_NAME}.`;
   }
   const summary = sanitizeField(aegis, summaryText, 520);
 
@@ -651,9 +651,9 @@ export function composeBestIaArticle(cluster, { aegis, enrichedMeta, referenceNo
   const paragraph2 =
     corroborationCount >= 2
       ? `El sistema de contraste multi-fuente TruthShield™ confirmó reportes coincidentes sobre este acontecimiento a través de ${corroborationCount} medios independientes (${sourceNamesList}), con última actualización registrada el ${formattedTime}.${videoUrl ? ' El expediente incluye cobertura audiovisual verificada disponible en esta nota.' : ''}`
-      : `El registro documental proviene del enlace HTTPS directo de ${primarySourceName}, con marca temporal verificada del ${formattedTime}.${videoUrl ? ' Esta cobertura cuenta además con transmisión en video verificada e integrada en el reproductor seguro.' : ' Nuestros 14 agentes alojados en Vercel mantienen vigilancia continua ante nuevas actualizaciones oficiales o despachos complementarios.'}`;
+      : `El registro documental proviene del enlace HTTPS directo de ${primarySourceName}, con marca temporal verificada del ${formattedTime}.${videoUrl ? ' Esta cobertura cuenta además con transmisión en video verificada e integrada en el reproductor seguro.' : ' La redacción de Best-IA mantiene vigilancia continua las 24 horas ante nuevas actualizaciones oficiales o despachos complementarios.'}`;
 
-  const paragraph3 = `En el mapa táctico 3D de Acapulco, Guerrero y México, el reporte se georreferencia en ${zone.name}, ${zoneContext}. La mesa de ${reporterAgent} mantiene monitoreo permanente las 24 horas sobre las fuentes institucionales y periodísticas vinculadas con esta cobertura (${scopeLabel}).`;
+  const paragraph3 = `En el mapa táctico 3D de Acapulco, Guerrero y México, el reporte se georreferencia en ${zone.name}, ${zoneContext}. La mesa editorial de ${AUTHOR_NAME} mantiene cobertura permanente las 24 horas sobre las fuentes institucionales y periodísticas vinculadas con ${beatLabel.toLowerCase()} (${scopeLabel}).`;
 
   const paragraph4 = `Nota de Integridad TruthShield™ (${cluster.truthScore}% de confiabilidad): Este artículo fue procesado sin alteración especulativa a partir de prensa verificada, validado contra desinformación y firmado criptográficamente con Ed25519 + SHA-256. Redacción y edición por ${AUTHOR_NAME}.`;
 
@@ -666,7 +666,7 @@ export function composeBestIaArticle(cluster, { aegis, enrichedMeta, referenceNo
     corroborationCount >= 2
       ? `Corroboración cruzada: ${corroborationCount} medios verificados (${sourceNamesList})`
       : `Fuente primaria verificada: ${primarySourceName}`,
-    `Mesa 24/7: ${beatLabel} · ${reporterAgent}${videoUrl ? ' · Incluye Video TV' : ''}`,
+    `Sección 24/7: ${beatLabel} · Redacción ${AUTHOR_NAME}${videoUrl ? ' · Incluye Video TV' : ''}`,
     `Auditoría TruthShield™: ${cluster.truthScore}% · ${formattedTime}`,
   ].map((f) => f.trim());
 
