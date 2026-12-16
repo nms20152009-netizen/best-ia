@@ -281,9 +281,19 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  height: 40px;
   min-height: 40px;
-  padding-block: 5px;
-  flex-wrap: wrap;
+  max-height: 40px;
+  padding-block: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  contain: layout size style;
+}
+
+.telemetry-inner::-webkit-scrollbar {
+  display: none;
 }
 
 .telemetry-left,
@@ -291,7 +301,8 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .telemetry-divider {
@@ -3455,13 +3466,20 @@ button.zone-badge:hover {
   z-index: 55;
 }
 
-/* Compact Luminous Seasonal Ribbon at Top of Header */
+/* Compact Luminous Seasonal Ribbon at Top of Header (Fixed height = 0 CLS) */
 .festivity-ribbon {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 5px clamp(12px, 2.5vw, 24px);
+  height: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  padding: 0 clamp(12px, 2.5vw, 24px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  contain: layout size style;
   background: var(--festivity-ribbon);
   border-bottom: 1px solid color-mix(in srgb, var(--festivity-primary) 42%, transparent);
   color: #f8fafc;
@@ -3470,8 +3488,13 @@ button.zone-badge:hover {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-align: center;
-  line-height: 1.35;
+  line-height: 28px;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+.festivity-ribbon[hidden] {
+  display: flex !important;
+  visibility: hidden;
 }
 
 /* Luminous Festive Top Hairline & Softly Tinted Obsidian Aurora */
@@ -3857,8 +3880,77 @@ html[data-festivity='revolucion'] {
 
 #hero-lead-card {
   view-transition-name: bestia-hero-lead;
-  contain: layout style;
-  min-height: 260px;
+  contain: layout size style;
+  height: 430px;
+  min-height: 430px;
+  max-height: 430px;
+  overflow: hidden;
+}
+
+#hero-lead-card > .hero-lead-article,
+#hero-lead-card > .skeleton-card,
+#hero-lead-card > .empty-state-card {
+  height: 100%;
+  overflow: hidden;
+}
+
+#hero-lead-card .hero-lead-media {
+  height: 205px;
+  max-height: 205px;
+  aspect-ratio: auto;
+  flex-shrink: 0;
+}
+
+#hero-lead-card .hero-lead-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 20px 16px;
+  gap: 8px;
+}
+
+#hero-lead-card .hero-lead-summary {
+  -webkit-line-clamp: 2;
+}
+
+#hero-secondary-list {
+  contain: layout size style;
+  height: 234px;
+  min-height: 234px;
+  max-height: 234px;
+  overflow: hidden;
+}
+
+#hero-secondary-list > .hero-secondary-card,
+#hero-secondary-list > .skeleton-compact {
+  height: 234px;
+  max-height: 234px;
+  overflow: hidden;
+}
+
+#hero-secondary-list .hero-secondary-thumb {
+  height: 92px;
+  aspect-ratio: auto;
+  flex-shrink: 0;
+}
+
+.hero-wire-col {
+  contain: layout size style;
+  height: 680px;
+  min-height: 680px;
+  max-height: 680px;
+}
+
+.spatial-radar-card {
+  contain: layout size style;
+  height: 680px;
+  min-height: 680px;
+  max-height: 680px;
+}
+
+.breaking-ticker-bar {
+  contain: layout size style;
+  height: 41px;
 }
 
 #article-modal {
@@ -3873,7 +3965,23 @@ html[data-festivity='revolucion'] {
 
 /* Zero CLS: Fixed Aspect Ratios & Content Visibility */
 .stage-viewport-wrap {
-  aspect-ratio: 16 / 11;
+  flex: 1;
+  min-height: 0;
+  contain: layout style;
+}
+
+.acapulco-3d-stage {
+  min-height: 0;
+  height: 100%;
+}
+
+.cnn-sections-container {
+  min-height: 420px;
+  contain: layout style;
+}
+
+.news-bento-grid {
+  min-height: 540px;
   contain: layout style;
 }
 
@@ -3991,8 +4099,45 @@ html[data-festivity='revolucion'] {
   }
 
   .stage-viewport-wrap {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: auto;
     min-height: 310px;
+  }
+
+  .telemetry-inner {
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    padding-block: 0;
+  }
+
+  #hero-lead-card {
+    height: 410px;
+    min-height: 410px;
+    max-height: 410px;
+  }
+
+  #hero-secondary-list {
+    height: 680px;
+    min-height: 680px;
+    max-height: 680px;
+  }
+
+  #hero-secondary-list > .hero-secondary-card,
+  #hero-secondary-list > .skeleton-compact {
+    height: 218px;
+    max-height: 218px;
+  }
+
+  .hero-wire-col {
+    height: 390px;
+    min-height: 390px;
+    max-height: 390px;
+  }
+
+  .spatial-radar-card {
+    height: 440px;
+    min-height: 440px;
+    max-height: 440px;
   }
 }
 

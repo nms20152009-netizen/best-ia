@@ -331,6 +331,8 @@ function createRealPressImage(imageUrl, altText, className = 'news-card-img', on
   const img = document.createElement('img');
   if (className) img.className = className;
   img.alt = safeText(altText, 'Fotografía de prensa verificada por Best-IA', 200);
+  img.width = 1600;
+  img.height = 900;
   img.loading = 'lazy';
   img.decoding = 'async';
 
@@ -1579,7 +1581,7 @@ function initBestIaApp() {
 
     const picked = [];
     for (const candidate of pool) {
-      if (picked.length >= 7) break;
+      if (picked.length >= 6) break;
       if (deduper.claim(candidate)) {
         picked.push(candidate);
       }
@@ -1682,6 +1684,10 @@ function initBestIaApp() {
     if (leadContainer && leadCandidate && deduper.claim(leadCandidate)) {
       const leadArticle = leadCandidate;
       const hasPhoto = hasRealPressImage(leadArticle);
+      const prevLeadHeight = Math.round(leadContainer.getBoundingClientRect().height);
+      if (prevLeadHeight >= 180 && !leadContainer.style.minHeight) {
+        leadContainer.style.minHeight = `${prevLeadHeight}px`;
+      }
 
       const leadCardInner = dom('article', {
         className: `news-card hero-lead-article ${
@@ -1730,6 +1736,11 @@ function initBestIaApp() {
           leadArticle.title,
           'hero-lead-img news-card-img',
           () => {
+            // Lock lead container height before removing failed photo to prevent above-the-fold CLS
+            const lockedH = Math.round(leadContainer.getBoundingClientRect().height);
+            if (lockedH >= 180) {
+              leadContainer.style.minHeight = `${lockedH}px`;
+            }
             mediaWrap.remove();
             leadCardInner.classList.add('news-card--text-only', 'hero-lead--text-only');
             if (!metaBar.querySelector('.category-badge')) {
@@ -1737,6 +1748,9 @@ function initBestIaApp() {
             }
           }
         );
+        // Hero lead image is LCP — prioritize immediate decode without lazy shift
+        leadImg.loading = 'eager';
+        leadImg.setAttribute('fetchpriority', 'high');
 
         mediaWrap.append(
           leadImg,
@@ -3751,6 +3765,9 @@ function initBestIaApp() {
 
     const ribbonEl = refs.festivityRibbon;
     if (ribbonEl) {
+      const hadReservedSpace = ribbonEl.getBoundingClientRect().height >= 4;
+      const computedPos = window.getComputedStyle(ribbonEl).position;
+
       if (isActive) {
         const iconText = safeText(festivity?.icon, '✨', 8);
         const nameText = safeText(festivity?.name, 'Edición Especial de Temporada', 120);
@@ -3767,6 +3784,16 @@ function initBestIaApp() {
           );
         }
 
+        // Prevent CLS: if ribbon started collapsed in normal flow, float it out-of-flow instead of shifting the page down
+        if (!hadReservedSpace && computedPos !== 'fixed' && computedPos !== 'absolute') {
+          ribbonEl.style.position = 'fixed';
+          ribbonEl.style.top = '0';
+          ribbonEl.style.left = '0';
+          ribbonEl.style.right = '0';
+          ribbonEl.style.zIndex = '85';
+          ribbonEl.style.pointerEvents = 'none';
+        }
+
         ribbonEl.replaceChildren(
           dom('div', { className: 'container festivity-ribbon-inner' }, nodes)
         );
@@ -3775,8 +3802,10 @@ function initBestIaApp() {
         ribbonEl.classList.add('is-active');
       } else {
         ribbonEl.replaceChildren();
-        ribbonEl.hidden = true;
         ribbonEl.classList.remove('is-active');
+        if (!hadReservedSpace) {
+          ribbonEl.hidden = true;
+        }
       }
     }
 
@@ -4125,7 +4154,7 @@ function initBestIaApp() {
       if (data.security) applySecurityPayload(data.security);
       if (Array.isArray(data.articles) && data.articles.length > 0) {
         scheduleRafArticleFlush(data.articles, false);
-      } else {
+      } else if (state.articles.length === 0) {
         scheduleRafArticleFlush([], false);
       }
     });
