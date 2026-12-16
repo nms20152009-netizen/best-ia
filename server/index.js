@@ -218,15 +218,26 @@ export async function startBestIaServer(customOptions = {}) {
   const store = customOptions.store || createStore(customOptions.dbPath);
   const mediaCache = new MediaLruCache(MEDIA_CACHE_MAX_ENTRIES);
   const sseClients = new Set();
+  const MAX_SSE_HISTORY = 100;
+  let sseEventSeq = 0;
+  const sseEventHistory = [];
 
   let securityPulseThrottleTimer = null;
   let pendingSecurityTelemetry = null;
 
   function broadcast(eventType, payload = {}) {
-    if (sseClients.size === 0) return;
     const safeEvent = String(eventType || 'message').replace(/[^a-zA-Z0-9_-]/g, '');
+    sseEventSeq += 1;
+    const seqId = sseEventSeq;
     const serialized = JSON.stringify(payload);
-    const frame = `event: ${safeEvent}\ndata: ${serialized}\n\n`;
+    const frame = `id: ${seqId}\nevent: ${safeEvent}\ndata: ${serialized}\n\n`;
+
+    sseEventHistory.push({ id: seqId, event: safeEvent, frame });
+    if (sseEventHistory.length > MAX_SSE_HISTORY) {
+      sseEventHistory.shift();
+    }
+
+    if (sseClients.size === 0) return;
 
     for (const client of sseClients) {
       if (client.res.writableEnded || client.res.destroyed) {
@@ -661,13 +672,31 @@ export async function startBestIaServer(customOptions = {}) {
         res.on('close', cleanup);
         res.on('error', cleanup);
 
+        const rawLastId = req.headers?.['last-event-id'] || parsedUrl.searchParams.get('lastEventId');
+        const parsedLastId = Number(rawLastId);
+        const lastEventId = Number.isInteger(parsedLastId) && parsedLastId > 0 ? parsedLastId : 0;
+
+        sseEventSeq += 1;
+        const initSeq = sseEventSeq;
         const initPayload = {
           stats: store.getStats(),
           security: aegis.getSecurityTelemetry(),
           agents: getCombinedAgentsStatus(),
+          replayedFrom: lastEventId || null,
           serverTime: new Date().toISOString(),
         };
-        res.write(`: best-ia-stream-ready\nretry: 2500\nevent: init\ndata: ${JSON.stringify(initPayload)}\n\n`);
+        res.write(
+          `: best-ia-stream-ready\nretry: 2500\nid: ${initSeq}\nevent: init\ndata: ${JSON.stringify(initPayload)}\n\n`
+        );
+
+        // Honor Last-Event-ID by replaying missed buffered events in order
+        if (lastEventId > 0 && sseEventHistory.length > 0) {
+          for (const entry of sseEventHistory) {
+            if (entry.id > lastEventId && entry.id < initSeq) {
+              res.write(entry.frame);
+            }
+          }
+        }
         return;
       }
 

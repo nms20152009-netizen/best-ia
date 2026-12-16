@@ -642,32 +642,28 @@ export function composeBestIaArticle(cluster, { aegis, enrichedMeta, referenceNo
   }
   const summary = sanitizeField(aegis, summaryText, 520);
 
-  // 4-paragraph journalistic body without inventing any unverified details
+  // Clean, reader-focused journalistic prose grounded strictly in verified press facts
   const paragraph1 =
     cleanLead && cleanLead.length >= 45 && cleanLead.toLowerCase() !== cleanTitle.toLowerCase()
-      ? `${dateline} — De acuerdo con la información publicada por ${primarySourceName}, ${ensureSentenceEnding(cleanLead)}`
-      : `${dateline} — El despacho informativo difundido por ${primarySourceName} registra en la agenda de ${beatLabel.toLowerCase()} el suceso titulado «${cleanTitle}», con seguimiento puntual en ${zone.name}.`;
+      ? `${dateline} — De acuerdo con información de ${primarySourceName}, ${ensureSentenceEnding(cleanLead)}`
+      : `${dateline} — ${primarySourceName} reporta en la agenda de ${beatLabel.toLowerCase()} el suceso titulado «${cleanTitle}», con seguimiento en ${zone.name}.`;
 
   const paragraph2 =
     corroborationCount >= 2
-      ? `El sistema de contraste multi-fuente TruthShield™ confirmó reportes coincidentes sobre este acontecimiento a través de ${corroborationCount} medios independientes (${sourceNamesList}), con última actualización registrada el ${formattedTime}.${videoUrl ? ' El expediente incluye cobertura audiovisual verificada disponible en esta nota.' : ''}`
-      : `El registro documental proviene del enlace HTTPS directo de ${primarySourceName}, con marca temporal verificada del ${formattedTime}.${videoUrl ? ' Esta cobertura cuenta además con transmisión en video verificada e integrada en el reproductor seguro.' : ' La redacción de Best-IA mantiene vigilancia continua las 24 horas ante nuevas actualizaciones oficiales o despachos complementarios.'}`;
+      ? `El acontecimiento cuenta con cobertura coincidente en ${corroborationCount} medios (${sourceNamesList}), con actualización al ${formattedTime} en ${zone.name}, ${zoneContext}.${videoUrl ? ' Esta edición incluye cobertura en video.' : ''}`
+      : `El reporte corresponde a ${zone.name}, ${zoneContext}, publicado por ${primarySourceName} el ${formattedTime}.${videoUrl ? ' Esta edición incluye cobertura en video.' : ` La redacción de ${AUTHOR_NAME} continúa el seguimiento informativo en ${scopeLabel}.`}`;
 
-  const paragraph3 = `En el mapa táctico 3D de Acapulco, Guerrero y México, el reporte se georreferencia en ${zone.name}, ${zoneContext}. La mesa editorial de ${AUTHOR_NAME} mantiene cobertura permanente las 24 horas sobre las fuentes institucionales y periodísticas vinculadas con ${beatLabel.toLowerCase()} (${scopeLabel}).`;
-
-  const paragraph4 = `Nota de Integridad TruthShield™ (${cluster.truthScore}% de confiabilidad): Este artículo fue procesado sin alteración especulativa a partir de prensa verificada, validado contra desinformación y firmado criptográficamente con Ed25519 + SHA-256. Redacción y edición por ${AUTHOR_NAME}.`;
-
-  const body = [paragraph1, paragraph2, paragraph3, paragraph4]
+  const body = [paragraph1, paragraph2]
     .map((p) => sanitizeField(aegis, p, 1200))
     .join('\n\n');
 
   const keyFacts = [
-    `Cobertura (${scopeLabel}): ${zone.name} (${zone.lat.toFixed(4)}° N, ${zone.lng.toFixed(4)}° O)`,
+    `Ubicación (${scopeLabel}): ${zone.name}`,
     corroborationCount >= 2
-      ? `Corroboración cruzada: ${corroborationCount} medios verificados (${sourceNamesList})`
-      : `Fuente primaria verificada: ${primarySourceName}`,
-    `Sección 24/7: ${beatLabel} · Redacción ${AUTHOR_NAME}${videoUrl ? ' · Incluye Video TV' : ''}`,
-    `Auditoría TruthShield™: ${cluster.truthScore}% · ${formattedTime}`,
+      ? `Fuentes (${corroborationCount}): ${sourceNamesList}`
+      : `Fuente: ${primarySourceName}`,
+    `Sección: ${beatLabel} · Redacción ${AUTHOR_NAME}${videoUrl ? ' · Incluye Video' : ''}`,
+    `Actualización: ${formattedTime}`,
   ].map((f) => f.trim());
 
   // Determine breaking news urgency based on recency (using real-world referenceNowMs), corroboration & urgent civic terms

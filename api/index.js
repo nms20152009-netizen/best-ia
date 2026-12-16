@@ -46,10 +46,28 @@ function getRuntime() {
   const store = createStore();
   const aegis = createAegis();
   const mediaCache = new MediaLruCache(MEDIA_CACHE_MAX_ENTRIES);
+  const MAX_SSE_HISTORY = 50;
+  const sseEventHistory = [];
+  let sseEventSeq = 0;
+
+  function recordSseEvent(eventType, payload) {
+    const safeEvent = String(eventType || 'message').replace(/[^a-zA-Z0-9_-]/g, '');
+    sseEventSeq += 1;
+    const id = sseEventSeq;
+    const frame = `id: ${id}\nevent: ${safeEvent}\ndata: ${JSON.stringify(payload)}\n\n`;
+    sseEventHistory.push({ id, event: safeEvent, frame });
+    if (sseEventHistory.length > MAX_SSE_HISTORY) {
+      sseEventHistory.shift();
+    }
+    return { id, frame };
+  }
+
   const orchestrator = createNewsroomOrchestrator({
     store,
     aegis,
-    broadcast: () => {},
+    broadcast: (eventType, payload) => {
+      recordSseEvent(eventType, payload);
+    },
   });
 
   runtimeSingleton = {
@@ -57,6 +75,8 @@ function getRuntime() {
     aegis,
     mediaCache,
     orchestrator,
+    sseEventHistory,
+    recordSseEvent,
     lastFallbackRefreshAt: 0,
     inflightFallbackRefresh: null,
   };
@@ -632,18 +652,33 @@ export default async function handler(req, res) {
         res.end();
         return;
       }
+
+      const rawLastId = req.headers?.['last-event-id'] || parsedUrl.searchParams.get('lastEventId');
+      const parsedLastId = Number(rawLastId);
+      const lastEventId = Number.isInteger(parsedLastId) && parsedLastId > 0 ? parsedLastId : 0;
+
       const initPayload = {
         serverless: true,
         mode: 'vercel-sync-20min',
         refreshIntervalMs: TWENTY_MINUTES_MS,
+        replayedFrom: lastEventId || null,
         stats: store.getStats(),
         security: aegis.getSecurityTelemetry(),
         agents: getCombinedAgentsStatus(runtime),
         serverTime: new Date().toISOString(),
       };
-      res.end(
-        `: best-ia-vercel-sync\nretry: ${TWENTY_MINUTES_MS}\nevent: init\ndata: ${JSON.stringify(initPayload)}\n\n`
-      );
+      const initEv = runtime.recordSseEvent('init', initPayload);
+      let body = `: best-ia-vercel-sync\nretry: ${TWENTY_MINUTES_MS}\n${initEv.frame}`;
+
+      if (lastEventId > 0 && runtime.sseEventHistory.length > 0) {
+        for (const entry of runtime.sseEventHistory) {
+          if (entry.id > lastEventId && entry.id < initEv.id) {
+            body += entry.frame;
+          }
+        }
+      }
+
+      res.end(body);
       return;
     }
 

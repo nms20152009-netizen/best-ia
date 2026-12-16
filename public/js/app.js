@@ -908,6 +908,9 @@ function initBestIaApp() {
     festivityParticlesCanvas: /** @type {HTMLCanvasElement | null} */ (
       document.getElementById('festivity-particles')
     ),
+    mobileThumbDock: document.getElementById('mobile-thumb-dock'),
+    newStoriesPill: document.getElementById('new-stories-pill'),
+    newsArticlesJsonLd: document.getElementById('news-articles-jsonld'),
   };
 
   // Capture initial hidden attribute behavior on modals & tooltip so close restores exact state
@@ -973,6 +976,10 @@ function initBestIaApp() {
     isSecurityModalOpen: false,
     sseConnected: false,
     sseEverConnected: false,
+    /** @type {string} */
+    lastEventId: '',
+    /** @type {Map<string, Record<string, any>>} */
+    queuedNewArticles: new Map(),
     /** @type {'connecting' | 'sse' | 'polling-20m' | 'reconnecting'} */
     syncMode: 'connecting',
     serverlessMode: false,
@@ -990,7 +997,46 @@ function initBestIaApp() {
   let sseReconnectTimer = null;
   /** @type {ReturnType<typeof setInterval> | null} */
   let autoRefreshTimer = null;
+  /** @type {number} */
+  let renderRafId = 0;
+  /** @type {Array<Record<string, any>>} */
+  let rafBufferedArticles = [];
+  let rafReplaceSnapshot = false;
   let sseReconnectAttempts = 0;
+
+  /**
+   * Wrap a major UI/modal/filter state mutation in the View Transitions API
+   * when supported and user has not requested reduced motion.
+   * @param {() => void} updateFn
+   */
+  function runViewTransition(updateFn) {
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && typeof document.startViewTransition === 'function') {
+      try {
+        document.startViewTransition(() => {
+          updateFn();
+        });
+        return;
+      } catch {
+        // Fall through to synchronous update
+      }
+    }
+    updateFn();
+  }
+
+  /**
+   * Sync mobile thumb dock voice button active state.
+   * @param {boolean} isActive
+   */
+  function syncThumbVoiceButton(isActive) {
+    const thumbVoiceBtn = refs.mobileThumbDock?.querySelector('[data-thumb="voice"]');
+    if (!thumbVoiceBtn) return;
+    thumbVoiceBtn.classList.toggle('is-active', isActive);
+    thumbVoiceBtn.classList.toggle('active', isActive);
+    thumbVoiceBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  }
 
   /* ------------------------------------------------------------------------
    * Voice Anchor Initialization ("Locutor Best-IA")
@@ -999,6 +1045,7 @@ function initBestIaApp() {
     buttonEl: refs.voiceAnchorBtn,
     onStateChange: ({ speaking, mode, articleId }) => {
       syncArticleListenButton(speaking && mode === 'article' && articleId === state.openArticle?.id);
+      syncThumbVoiceButton(Boolean(speaking));
     },
   });
 
@@ -2293,6 +2340,130 @@ function initBestIaApp() {
     }
   }
 
+  /**
+   * Dynamically populate #news-articles-jsonld with valid Schema.org ItemList of NewsArticle objects.
+   * @param {Array<Record<string, any>>} articles
+   */
+  function updateNewsArticlesJsonLd(articles) {
+    const scriptEl = refs.newsArticlesJsonLd;
+    if (!scriptEl || !Array.isArray(articles)) return;
+
+    const topItems = articles.slice(0, 25).map((art, index) => {
+      const citations = Array.isArray(art.sources)
+        ? art.sources.map((s) => s?.url).filter(Boolean)
+        : [];
+      /** @type {Record<string, any>} */
+      const newsArticle = {
+        '@type': 'NewsArticle',
+        headline: safeText(art.title, '', 220),
+        description: safeText(art.summary || art.subtitle, '', 360),
+        datePublished: safeText(art.publishedAt, new Date().toISOString(), 64),
+        dateModified: safeText(art.updatedAt || art.publishedAt, new Date().toISOString(), 64),
+        inLanguage: 'es-MX',
+        articleSection: CATEGORY_META[art.category]?.label || 'Noticias',
+        author: {
+          '@type': 'Person',
+          name: 'Best-IA',
+        },
+        publisher: {
+          '@type': 'NewsMediaOrganization',
+          name: 'BEST-IA',
+        },
+      };
+      if (citations.length > 0) {
+        newsArticle.citation = citations;
+      }
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: newsArticle,
+      };
+    });
+
+    const schemaPayload = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'BEST-IA · Noticias en Tiempo Real · Acapulco, Guerrero y México',
+      numberOfItems: topItems.length,
+      itemListElement: topItems,
+    };
+
+    try {
+      scriptEl.textContent = JSON.stringify(schemaPayload);
+    } catch {
+      // Ignore serialization issues
+    }
+  }
+
+  /**
+   * Flush buffered live article updates on the next animation frame (60 FPS rAF buffer).
+   * @param {Array<Record<string, any>>} incomingRaw
+   * @param {boolean} [replaceSnapshot]
+   */
+  function scheduleRafArticleFlush(incomingRaw, replaceSnapshot = false) {
+    if (Array.isArray(incomingRaw) && incomingRaw.length > 0) {
+      rafBufferedArticles.push(...incomingRaw);
+    }
+    if (replaceSnapshot) {
+      rafReplaceSnapshot = true;
+    }
+    if (renderRafId) return;
+    renderRafId = requestAnimationFrame(() => {
+      renderRafId = 0;
+      const batch = rafBufferedArticles;
+      const shouldReplace = rafReplaceSnapshot;
+      rafBufferedArticles = [];
+      rafReplaceSnapshot = false;
+      if (batch.length > 0) {
+        mergeArticlesIntoState(batch, shouldReplace);
+      }
+      renderAllNewsViews();
+    });
+  }
+
+  /**
+   * Update #new-stories-pill visibility and count without hijacking scroll.
+   */
+  function syncNewStoriesPill() {
+    const pill = refs.newStoriesPill;
+    if (!pill) return;
+    const count = state.queuedNewArticles.size;
+    if (count <= 0) {
+      pill.hidden = true;
+      pill.classList.remove('is-visible', 'visible');
+      return;
+    }
+    const label =
+      count === 1
+        ? '1 nueva noticia · Ver arriba'
+        : `${count} nuevas noticias · Ver arriba`;
+    updateStatusPillText(pill, label);
+    pill.hidden = false;
+    pill.removeAttribute('hidden');
+    pill.classList.add('is-visible', 'visible');
+  }
+
+  /**
+   * Flush queued stories when user clicks #new-stories-pill and smoothly scroll to top.
+   */
+  function flushQueuedNewStories() {
+    if (state.queuedNewArticles.size === 0) return;
+    const queued = Array.from(state.queuedNewArticles.values());
+    state.queuedNewArticles.clear();
+    syncNewStoriesPill();
+
+    runViewTransition(() => {
+      mergeArticlesIntoState(queued, false);
+      renderAllNewsViews();
+    });
+
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  }
+
   function renderAllNewsViews() {
     renderBreakingTicker();
 
@@ -2318,6 +2489,7 @@ function initBestIaApp() {
 
     sync3DStageArticles();
     renderKpiStats();
+    updateNewsArticlesJsonLd(state.articles);
   }
 
   /* ------------------------------------------------------------------------
@@ -2577,7 +2749,7 @@ function initBestIaApp() {
 
     stage3d?.focusZone?.(normalized === 'all' ? 'all' : normalized);
     if (shouldRender) {
-      renderAllNewsViews();
+      runViewTransition(() => renderAllNewsViews());
     }
   }
 
@@ -2602,7 +2774,7 @@ function initBestIaApp() {
 
     stage3d?.setCategoryFilter?.(normalized === 'videos' ? 'all' : normalized);
     if (shouldRender) {
-      renderAllNewsViews();
+      runViewTransition(() => renderAllNewsViews());
     }
 
     if (normalized === 'videos' && refs.videoNewsSection && !refs.videoNewsSection.hidden) {
@@ -2628,7 +2800,7 @@ function initBestIaApp() {
       stage3d?.focusZone?.(normalized);
     }
 
-    renderAllNewsViews();
+    runViewTransition(() => renderAllNewsViews());
   }
 
   function bindNavigationAndShortcuts() {
@@ -2658,6 +2830,12 @@ function initBestIaApp() {
       });
     }
 
+    if (refs.newStoriesPill) {
+      refs.newStoriesPill.addEventListener('click', () => {
+        flushQueuedNewStories();
+      });
+    }
+
     const focusSearchInput = () => {
       if (!refs.searchInput) return;
       refs.searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2667,6 +2845,56 @@ function initBestIaApp() {
 
     if (refs.searchOpenBtn) {
       refs.searchOpenBtn.addEventListener('click', focusSearchInput);
+    }
+
+    if (refs.mobileThumbDock) {
+      refs.mobileThumbDock.addEventListener('click', (ev) => {
+        const btn = /** @type {HTMLElement | null} */ (
+          ev.target instanceof Element ? ev.target.closest('[data-thumb]') : null
+        );
+        if (!btn) return;
+        const action = safeText(btn.dataset.thumb, '', 24).toLowerCase();
+        switch (action) {
+          case 'top':
+            try {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch {
+              window.scrollTo(0, 0);
+            }
+            break;
+          case 'scopes': {
+            const targetNav = refs.scopeNav || refs.categoryNav;
+            if (targetNav) {
+              targetNav.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              const firstBtn = /** @type {HTMLElement | null} */ (targetNav.querySelector('button'));
+              firstBtn?.focus({ preventScroll: true });
+            }
+            break;
+          }
+          case 'search':
+            focusSearchInput();
+            break;
+          case 'voice': {
+            const started = voiceAnchor.toggleLiveBulletin(() => state.articles);
+            if (started) {
+              showToast({
+                badge: 'LOCUTOR BEST-IA · EN VIVO',
+                title: 'Radio IA 24/7 activada desde Acapulco',
+                subtitle: 'Narrando las noticias verificadas en tiempo real en español.',
+                accent: '#00F0FF',
+              });
+            }
+            break;
+          }
+          case 'radar':
+            if (refs.stageContainer) {
+              refs.stageContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            break;
+          default:
+            break;
+        }
+      });
     }
 
     if (refs.searchInput) {
@@ -2817,7 +3045,7 @@ function initBestIaApp() {
           createZoneBadge(article.zone, false),
           createTruthShieldBadge(article.truthScore, article.corroborationCount),
         ]),
-        dom('h1', { className: 'article-modal-title', text: article.title }),
+        dom('h2', { className: 'article-modal-title', text: article.title }),
         article.subtitle
           ? dom('p', { className: 'article-modal-subtitle', text: article.subtitle })
           : null,
@@ -2848,21 +3076,23 @@ function initBestIaApp() {
     if (!norm) return;
     state.openArticle = norm;
 
-    renderArticleModalBody(norm);
+    runViewTransition(() => {
+      renderArticleModalBody(norm);
 
-    if (refs.articleVerifyResult) {
-      refs.articleVerifyResult.replaceChildren();
-      refs.articleVerifyResult.hidden = true;
-      refs.articleVerifyResult.classList.remove('is-visible', 'verified-ok', 'verified-fail');
-    }
+      if (refs.articleVerifyResult) {
+        refs.articleVerifyResult.replaceChildren();
+        refs.articleVerifyResult.hidden = true;
+        refs.articleVerifyResult.classList.remove('is-visible', 'verified-ok', 'verified-fail');
+      }
 
-    syncArticleListenButton(
-      voiceAnchor.isSpeaking() &&
-        voiceAnchor.getMode() === 'article' &&
-        voiceAnchor.getCurrentArticleId() === norm.id
-    );
+      syncArticleListenButton(
+        voiceAnchor.isSpeaking() &&
+          voiceAnchor.getMode() === 'article' &&
+          voiceAnchor.getCurrentArticleId() === norm.id
+      );
 
-    openModalElement(refs.articleModal);
+      openModalElement(refs.articleModal);
+    });
   }
 
   function closeArticleModal() {
@@ -2870,7 +3100,9 @@ function initBestIaApp() {
       voiceAnchor.stop();
     }
     state.openArticle = null;
-    closeModalElement(refs.articleModal);
+    runViewTransition(() => {
+      closeModalElement(refs.articleModal);
+    });
   }
 
   async function runCryptographicVerification() {
@@ -3161,8 +3393,10 @@ function initBestIaApp() {
 
   async function openSecurityModal() {
     state.isSecurityModalOpen = true;
-    renderSecurityModalBody();
-    openModalElement(refs.securityModal);
+    runViewTransition(() => {
+      renderSecurityModalBody();
+      openModalElement(refs.securityModal);
+    });
 
     try {
       const fresh = await fetchJson('/api/security/status');
@@ -3179,7 +3413,9 @@ function initBestIaApp() {
 
   function closeSecurityModal() {
     state.isSecurityModalOpen = false;
-    closeModalElement(refs.securityModal);
+    runViewTransition(() => {
+      closeModalElement(refs.securityModal);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -3687,8 +3923,22 @@ function initBestIaApp() {
       }
       const articles = ensureArray(newsSettled.value.articles);
       if (articles.length > 0) {
-        mergeArticlesIntoState(articles, true);
-        changed = true;
+        if (window.scrollY > 240 && state.articles.length > 0) {
+          let newlyQueued = 0;
+          for (const raw of articles) {
+            const norm = normalizeArticle(raw);
+            if (norm && !state.articlesById.has(norm.id)) {
+              state.queuedNewArticles.set(norm.id, norm);
+              newlyQueued += 1;
+            }
+          }
+          if (newlyQueued > 0) {
+            syncNewStoriesPill();
+          }
+        } else {
+          scheduleRafArticleFlush(articles, true);
+          changed = true;
+        }
       }
       if (newsSettled.value.stats && typeof newsSettled.value.stats === 'object') {
         state.stats = { ...state.stats, ...newsSettled.value.stats };
@@ -3788,11 +4038,37 @@ function initBestIaApp() {
   }
 
   function parseSseJson(ev) {
+    if (ev && typeof ev.lastEventId === 'string' && ev.lastEventId.trim()) {
+      state.lastEventId = ev.lastEventId.trim();
+    }
     if (!ev || typeof ev.data !== 'string' || !ev.data.trim()) return null;
     try {
       return JSON.parse(ev.data);
     } catch {
       return null;
+    }
+  }
+
+  function teardownStreams() {
+    if (renderRafId) {
+      cancelAnimationFrame(renderRafId);
+      renderRafId = 0;
+    }
+    if (sseReconnectTimer) {
+      clearTimeout(sseReconnectTimer);
+      sseReconnectTimer = null;
+    }
+    if (autoRefreshTimer !== null) {
+      clearInterval(autoRefreshTimer);
+      autoRefreshTimer = null;
+    }
+    if (eventSource) {
+      try {
+        eventSource.close();
+      } catch {
+        // Ignore close error
+      }
+      eventSource = null;
     }
   }
 
@@ -3816,9 +4092,12 @@ function initBestIaApp() {
     }
 
     const connectStartedAt = performance.now();
+    const streamUrl = state.lastEventId
+      ? `/api/stream?lastEventId=${encodeURIComponent(state.lastEventId)}`
+      : '/api/stream';
     let es;
     try {
-      es = new EventSource('/api/stream');
+      es = new EventSource(streamUrl);
     } catch {
       switchTo20MinPollingMode();
       return;
@@ -3845,9 +4124,10 @@ function initBestIaApp() {
       if (data.stats) state.stats = { ...state.stats, ...data.stats };
       if (data.security) applySecurityPayload(data.security);
       if (Array.isArray(data.articles) && data.articles.length > 0) {
-        mergeArticlesIntoState(data.articles);
+        scheduleRafArticleFlush(data.articles, false);
+      } else {
+        scheduleRafArticleFlush([], false);
       }
-      renderAllNewsViews();
     });
 
     const handleBreakingNewsPayload = (data) => {
@@ -3856,10 +4136,15 @@ function initBestIaApp() {
       const norm = normalizeArticle(rawArticle);
       if (!norm) return;
       const existedBefore = state.articlesById.has(norm.id);
-      mergeArticlesIntoState([norm]);
       if (data.stats) state.stats = { ...state.stats, ...data.stats };
 
-      renderAllNewsViews();
+      // Never hijack scroll when reader is below fold: queue & show #new-stories-pill
+      if (!existedBefore && window.scrollY > 240 && state.articles.length > 0) {
+        state.queuedNewArticles.set(norm.id, norm);
+        syncNewStoriesPill();
+      } else {
+        scheduleRafArticleFlush([norm], false);
+      }
 
       if (!existedBefore) {
         showToast({
@@ -3877,10 +4162,14 @@ function initBestIaApp() {
       const rawArticle = data.article || data;
       const norm = normalizeArticle(rawArticle);
       if (!norm) return;
-      mergeArticlesIntoState([norm]);
       if (data.stats) state.stats = { ...state.stats, ...data.stats };
 
-      renderAllNewsViews();
+      if (window.scrollY > 240 && !state.articlesById.has(norm.id) && state.articles.length > 0) {
+        state.queuedNewArticles.set(norm.id, norm);
+        syncNewStoriesPill();
+      } else {
+        scheduleRafArticleFlush([norm], false);
+      }
 
       if (state.openArticle && state.openArticle.id === norm.id) {
         const refreshed = state.articlesById.get(norm.id) || norm;
@@ -3934,7 +4223,7 @@ function initBestIaApp() {
 
     es.onerror = () => {
       // On Vercel/serverless where /api/stream is unavailable, switch silently to 20-min sync
-      if (!state.sseEverConnected || sseReconnectAttempts >= 2) {
+      if (!state.sseEverConnected || sseReconnectAttempts >= 5) {
         switchTo20MinPollingMode();
         return;
       }
@@ -3948,16 +4237,19 @@ function initBestIaApp() {
   function scheduleSseReconnect() {
     if (sseReconnectTimer || state.serverlessMode) return;
     sseReconnectAttempts += 1;
-    if (sseReconnectAttempts > 2) {
+    if (sseReconnectAttempts > 5) {
       switchTo20MinPollingMode();
       return;
     }
-    const delayMs = Math.min(10000, 1500 * Math.pow(1.6, sseReconnectAttempts - 1));
+    // Exponential backoff 1s..30s
+    const delayMs = Math.min(30000, 1000 * Math.pow(2, sseReconnectAttempts - 1));
     sseReconnectTimer = setTimeout(() => {
       sseReconnectTimer = null;
       connectSseStream();
     }, delayMs);
   }
+
+  window.addEventListener('pagehide', teardownStreams);
 
   /* ------------------------------------------------------------------------
    * 13. BOOTSTRAP SEQUENCE
